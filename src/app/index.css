@@ -1,0 +1,78 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/bricolage-grotesque';
+@import '@fontsource-variable/hanken-grotesk';
+
+@theme {
+  --color-*: initial;
+  --color-canvas: #12191b;
+  --color-surface: #192225;
+  --color-raised: #222e32;
+  --color-line: #2c3a3f;
+  --color-control: #6b7d80;
+  --color-text: #e6e9e4;
+  --color-muted: #a3b0af;
+  --color-accent: #f2b880;
+  --color-high: #f08f7e;
+  --color-low: #8fb8de;
+
+  /* Repères des catégories */
+  --color-cat-sage: #a9cba4;
+  --color-cat-mint: #8fcfc4;
+  --color-cat-sky: #a9d3e6;
+  --color-cat-lavender: #bdb2e6;
+  --color-cat-lilac: #dcb3e0;
+  --color-cat-rose: #eab6c6;
+  --color-cat-butter: #e6dc9f;
+  --color-cat-sand: #d3baa6;
+
+  --font-display: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --font-sans: 'Hanken Grotesk Variable', system-ui, sans-serif;
+
+  --animate-appear: appear 180ms cubic-bezier(0.2, 0, 0, 1);
+
+  @keyframes appear {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-canvas);
+    -webkit-tap-highlight-color: transparent;
+
+    /* Sur mobile, un élément qui reçoit le focus ne doit pas finir sous la barre d'ajout. */
+    @media (width < 64rem) {
+      scroll-padding-bottom: 6rem;
+    }
+  }
+
+  body {
+    min-height: 100dvh;
+    color: var(--color-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 1ms !important;
+      transition-duration: 1ms !important;
+    }
+  }
+}
